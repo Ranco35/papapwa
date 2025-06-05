@@ -1,0 +1,309 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  background-color: #2196F3;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  max-width: 100%;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.messageDisplay {
+  flex: 1;
+  background-color: white;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  position: relative;
+}
+
+.messageText {
+  font-size: 3em;
+  text-align: center;
+  color: #333;
+  line-height: 1.4;
+  word-wrap: break-word;
+  width: 100%;
+  animation: pulse 0.5s ease-in-out;
+}
+
+.recordingIndicator {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #f44336;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  animation: pulse-red 1.5s infinite;
+}
+
+.recordingDot {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.controls {
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.voiceStatus {
+  background-color: #e8f5e9;
+  border: 2px solid #4caf50;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.voiceStatus.error {
+  background-color: #ffebee;
+  border-color: #f44336;
+}
+
+.inputGroup {
+  margin-bottom: 15px;
+}
+
+.messageInput {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2em;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.messageInput:focus {
+  outline: none;
+  border-color: #2196F3;
+}
+
+.buttonGroup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.buttonGroup button {
+  padding: 15px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.btnPrimary {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btnPrimary:hover {
+  background-color: #45a049;
+}
+
+.btnVoice {
+  background-color: #9c27b0;
+  color: white;
+}
+
+.btnVoice:hover {
+  background-color: #7b1fa2;
+}
+
+.btnVoice.recording {
+  background-color: #f44336;
+  animation: pulse-red 1.5s infinite;
+}
+
+.btnSecondary {
+  background-color: #ff9800;
+  color: white;
+}
+
+.btnSecondary:hover {
+  background-color: #e68900;
+}
+
+.btnDanger {
+  background-color: #f44336;
+  color: white;
+}
+
+.btnDanger:hover {
+  background-color: #da190b;
+}
+
+.sizeControl {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.sizeControl label {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.sizeControl input[type="range"] {
+  flex: 1;
+}
+
+.sizeValue {
+  font-weight: bold;
+  color: #2196F3;
+  min-width: 30px;
+}
+
+.presetMessages h3 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.presetBtn {
+  background-color: #e3f2fd !important;
+  color: #1976d2 !important;
+  padding: 12px;
+  font-size: 1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.presetBtn:hover {
+  background-color: #bbdefb !important;
+}
+
+/* Animaciones */
+@keyframes pulse-red {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .messageText {
+    font-size: 2em;
+  }
+  
+  .presetGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .buttonGroup {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .sizeControl {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .sizeControl input[type="range"] {
+    width: 100%;
+  }
+  
+  .mainContent {
+    padding: 15px;
+  }
+  
+  .messageDisplay {
+    padding: 20px;
+    min-height: 250px;
+  }
+  
+  .controls {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .messageText {
+    font-size: 1.5em;
+  }
+  
+  .header h1 {
+    font-size: 1.2rem;
+  }
+  
+  .buttonGroup button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+  
+  .messageInput {
+    font-size: 1.1em;
+    padding: 12px;
+    min-height: 80px;
+  }
+} 
