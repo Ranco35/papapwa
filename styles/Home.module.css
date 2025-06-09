@@ -377,24 +377,58 @@
 
 .liveTranscriptionContainer {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  max-height: 150px;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  min-width: 320px;
+  max-width: 90%;
+  max-height: 180px;
   overflow-y: auto;
-  background-color: rgba(0, 188, 212, 0.12);
+  background: #fff;
   border: 2px solid #00bcd4;
-  border-radius: 10px;
-  padding: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-  z-index: 2;
+  border-radius: 16px;
+  padding: 18px 18px 8px 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.liveFontSizeControl {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+  color: #007c91;
+  justify-content: center;
+}
+
+.liveFontSizeControl label {
+  font-weight: bold;
+}
+
+.liveFontSizeControl input[type="range"] {
+  flex: 1;
+  max-width: 120px;
+}
+
+.liveFontSizeControl span {
+  min-width: 28px;
+  text-align: right;
+  font-weight: bold;
 }
 
 .liveTranscriptionContainer .transcriptionLine {
   color: #007c91;
   font-weight: 500;
-  font-size: 1.1em;
+  font-size: 1em;
   border-bottom: 1px solid #b2ebf2;
+  width: 100%;
+  text-align: center;
+  background: none;
 }
 
 .liveTranscriptionContainer .transcriptionLine:last-child {

@@ -41,10 +41,12 @@ export default function Home() {
   const [transcription, setTranscription] = useState<string[]>([])
   const [liveCaptions, setLiveCaptions] = useState(false)
   const [liveTranscription, setLiveTranscription] = useState<string[]>([])
+  const [liveFontSize, setLiveFontSize] = useState(22)
   const recognitionRef = useRef<SpeechRecognition | null>(null)
   const transcriptionRef = useRef<HTMLDivElement>(null)
   const liveRecognitionRef = useRef<SpeechRecognition | null>(null)
   const liveTranscriptionRef = useRef<HTMLDivElement>(null)
+  const liveRecognitionActive = useRef(false)
 
   const presetMessages = [
     '¿Cómo estás?',
@@ -223,6 +225,7 @@ export default function Home() {
         recognition.continuous = true
         recognition.interimResults = true
         setLiveTranscription([])
+        liveRecognitionActive.current = true
         recognition.onresult = (event: SpeechRecognitionEvent) => {
           let finalTranscript = ''
           let interimTranscript = ''
@@ -250,12 +253,20 @@ export default function Home() {
           }
         }
         recognition.onerror = () => {}
-        recognition.onend = () => setLiveCaptions(false)
+        recognition.onend = () => {
+          if (liveRecognitionActive.current) {
+            // Reiniciar automáticamente si sigue activo
+            recognition.start()
+          } else {
+            setLiveCaptions(false)
+          }
+        }
         recognition.start()
         setLiveCaptions(true)
       }
     } else {
       // Detener subtítulos en vivo
+      liveRecognitionActive.current = false
       liveRecognitionRef.current?.stop()
       setLiveCaptions(false)
     }
@@ -297,7 +308,19 @@ export default function Home() {
               </div>
             )}
             {liveCaptions && (
-              <div className={styles.liveTranscriptionContainer} ref={liveTranscriptionRef}>
+              <div className={styles.liveTranscriptionContainer} ref={liveTranscriptionRef} style={{ fontSize: `${liveFontSize}px` }}>
+                <div className={styles.liveFontSizeControl}>
+                  <label htmlFor="liveFontSize">Tamaño de subtítulo:</label>
+                  <input
+                    type="range"
+                    id="liveFontSize"
+                    min="14"
+                    max="48"
+                    value={liveFontSize}
+                    onChange={e => setLiveFontSize(Number(e.target.value))}
+                  />
+                  <span>{liveFontSize}</span>
+                </div>
                 {liveTranscription.map((text, index) => (
                   <div key={index} className={styles.transcriptionLine}>
                     {text}
