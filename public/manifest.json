@@ -34,6 +34,14 @@
     }
   ],
   "categories": ["social", "communication", "utilities"],
+  "screenshots": [
+    {
+      "src": "/icons/screenshot-mobile.png",
+      "sizes": "320x640",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
   "lang": "es-ES",
   "prefer_related_applications": false
 } 

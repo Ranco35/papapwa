@@ -285,6 +285,9 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <div className={styles.footer}>
+          © {new Date().getFullYear()} Eduardo Proboste Furet | <a href="mailto:eduardo@termasllifen.cl">Contacto</a>
+        </div>
       </div>
     </>
   )
