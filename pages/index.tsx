@@ -38,7 +38,13 @@ export default function Home() {
   const [isRecording, setIsRecording] = useState(false)
   const [voiceStatus, setVoiceStatus] = useState('')
   const [voiceError, setVoiceError] = useState(false)
+  const [transcription, setTranscription] = useState<string[]>([])
+  const [liveCaptions, setLiveCaptions] = useState(false)
+  const [liveTranscription, setLiveTranscription] = useState<string[]>([])
   const recognitionRef = useRef<SpeechRecognition | null>(null)
+  const transcriptionRef = useRef<HTMLDivElement>(null)
+  const liveRecognitionRef = useRef<SpeechRecognition | null>(null)
+  const liveTranscriptionRef = useRef<HTMLDivElement>(null)
 
   const presetMessages = [
     '¿Cómo estás?',
@@ -67,6 +73,7 @@ export default function Home() {
         setIsRecording(true)
         setVoiceStatus('Escuchando... Habla ahora')
         setVoiceError(false)
+        setTranscription([])
       }
 
       recognition.onend = () => {
@@ -92,8 +99,20 @@ export default function Home() {
           const newValue = inputValue + finalTranscript
           setInputValue(newValue)
           setMessage(newValue)
+          
+          // Agregar la transcripción final a la lista
+          setTranscription(prev => {
+            const newTranscription = [...prev, finalTranscript.trim()]
+            // Mantener solo las últimas 5 líneas
+            return newTranscription.slice(-5)
+          })
         } else if (interimTranscript) {
           setMessage(inputValue + interimTranscript)
+        }
+
+        // Scroll automático al final de la transcripción
+        if (transcriptionRef.current) {
+          transcriptionRef.current.scrollTop = transcriptionRef.current.scrollHeight
         }
       }
 
@@ -192,6 +211,56 @@ export default function Home() {
     }
   }
 
+  // Subtítulos en vivo
+  const toggleLiveCaptions = () => {
+    if (!liveCaptions) {
+      // Iniciar subtítulos en vivo
+      if (typeof window !== 'undefined' && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+        liveRecognitionRef.current = new SpeechRecognition()
+        const recognition = liveRecognitionRef.current
+        recognition.lang = 'es-ES'
+        recognition.continuous = true
+        recognition.interimResults = true
+        setLiveTranscription([])
+        recognition.onresult = (event: SpeechRecognitionEvent) => {
+          let finalTranscript = ''
+          let interimTranscript = ''
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript
+            if (event.results[i].isFinal) {
+              finalTranscript += transcript + ' '
+            } else {
+              interimTranscript += transcript
+            }
+          }
+          if (finalTranscript) {
+            setLiveTranscription(prev => {
+              const newTranscription = [...prev, finalTranscript.trim()]
+              return newTranscription.slice(-5)
+            })
+          } else if (interimTranscript) {
+            setLiveTranscription(prev => {
+              const newTranscription = [...prev.slice(0, -1), interimTranscript]
+              return newTranscription.slice(-5)
+            })
+          }
+          if (liveTranscriptionRef.current) {
+            liveTranscriptionRef.current.scrollTop = liveTranscriptionRef.current.scrollHeight
+          }
+        }
+        recognition.onerror = () => {}
+        recognition.onend = () => setLiveCaptions(false)
+        recognition.start()
+        setLiveCaptions(true)
+      }
+    } else {
+      // Detener subtítulos en vivo
+      liveRecognitionRef.current?.stop()
+      setLiveCaptions(false)
+    }
+  }
+
   return (
     <>
       <Head>
@@ -218,6 +287,24 @@ export default function Home() {
             >
               {message}
             </div>
+            {isRecording && (
+              <div className={styles.transcriptionContainer} ref={transcriptionRef}>
+                {transcription.map((text, index) => (
+                  <div key={index} className={styles.transcriptionLine}>
+                    {text}
+                  </div>
+                ))}
+              </div>
+            )}
+            {liveCaptions && (
+              <div className={styles.liveTranscriptionContainer} ref={liveTranscriptionRef}>
+                {liveTranscription.map((text, index) => (
+                  <div key={index} className={styles.transcriptionLine}>
+                    {text}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className={styles.controls}>
@@ -253,6 +340,9 @@ export default function Home() {
               </button>
               <button className={styles.btnDanger} onClick={clearMessage}>
                 🗑️ Limpiar
+              </button>
+              <button className={styles.btnLive} onClick={toggleLiveCaptions}>
+                {liveCaptions ? '⏹️ Detener Subtítulos' : '📝 Subtítulos en vivo'}
               </button>
             </div>
 
