@@ -113,7 +113,7 @@ Edita `public/manifest.json` para personalizar:
 ## 🔧 Configuración PWA
 
 La configuración PWA se encuentra en:
-- `next.config.js` - Configuración de next-pwa
+- `next.config.js` - Configuración de Next.js
 - `public/manifest.json` - Manifiesto de la aplicación
 - `pages/_app.tsx` - Meta tags para PWA
 - `pages/_document.tsx` - Configuración adicional
