@@ -71,23 +71,10 @@ El archivo `public/manifest.json` define las características de la PWA:
 
 ## 🔧 Service Worker
 
-El Service Worker se configura automáticamente con `next-pwa`. La configuración está en `next.config.js`:
+El service worker es `public/sw.js`, escrito a mano (no se usa `next-pwa`). Se registra en `pages/_app.tsx`, solo en producción:
 
-```javascript
-const withPWA = require('next-pwa')({
-  dest: 'public',
-  register: true,
-  skipWaiting: true,
-  buildExcludes: [/manifest$/, /icons$/],
-  disable: process.env.NODE_ENV === 'development'
-})
-```
-
-### Estrategias de Cache
-
-1. **Cache First**: Para recursos estáticos (CSS, JS, imágenes)
-2. **Network First**: Para contenido dinámico
-3. **Stale While Revalidate**: Para recursos que cambian ocasionalmente
+- La portada se pide a la red y, sin internet, se usa la copia guardada.
+- Los archivos de `/_next/static/` salen de la copia guardada; al publicar una versión nueva se borran los antiguos.
 
 ## 🖼️ Iconos y Assets
 

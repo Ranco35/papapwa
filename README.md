@@ -4,14 +4,13 @@ Una aplicación web progresiva (PWA) diseñada para facilitar la comunicación c
 
 ## 🚀 Características
 
-- 💬 **Mensajes Grandes** - Texto grande y claro para fácil lectura
-- 🎤 **Reconocimiento de Voz** - Dicta mensajes usando la voz
-- 📱 **PWA Instalable** - Se instala como app nativa en el móvil
-- ⚡ **Mensajes Rápidos** - Botones con frases predefinidas
-- 🔊 **Vibración** - Notificaciones táctiles
-- 📏 **Tamaño Ajustable** - Control de tamaño del texto
-- 🎯 **Interfaz Simple** - Diseño limpio y fácil de usar
-- 📱 **Mobile First** - Optimizada para dispositivos móviles
+- **Mensaje gigante** - El texto crece solo hasta llenar la pantalla
+- **Subtítulos en vivo** - Pantalla completa que escucha de corrido y conserva lo dicho
+- **Girar** - Da vuelta el texto para quien está sentado al frente
+- **Contraste** - Negro sobre blanco, blanco sobre negro o amarillo sobre negro
+- **Frases rápidas editables** - Se guardan en el teléfono
+- **Llamar su atención** - Vibra (Android) y hace destellar la pantalla
+- **Instalable y sin internet** - El reconocimiento de voz sí necesita conexión
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -19,8 +18,7 @@ Una aplicación web progresiva (PWA) diseñada para facilitar la comunicación c
 - **React 18** - Biblioteca de interfaz de usuario
 - **TypeScript** - Superset de JavaScript con tipado
 - **CSS Modules** - Estilos modulares y scoped
-- **next-pwa** - Plugin para funcionalidad PWA
-- **Service Workers** - Para cache y funcionalidad offline
+- **Service worker propio** (`public/sw.js`) - Abre la app sin internet
 
 ## 📱 Instalación en Dispositivos Móviles
 
@@ -115,7 +113,7 @@ Edita `public/manifest.json` para personalizar:
 ## 🔧 Configuración PWA
 
 La configuración PWA se encuentra en:
-- `next.config.js` - Configuración de next-pwa
+- `next.config.js` - Configuración de Next.js
 - `public/manifest.json` - Manifiesto de la aplicación
 - `pages/_app.tsx` - Meta tags para PWA
 - `pages/_document.tsx` - Configuración adicional
