@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
+export const isTexts = (v: unknown) => Array.isArray(v) && v.every((t) => typeof t === 'string')
+
 /** Estado guardado en el teléfono. Parte con el valor inicial y luego lee lo guardado. */
 export function useStored<T>(key: string, initial: T, isValid: (value: unknown) => boolean) {
   const [value, setValue] = useState<T>(initial)

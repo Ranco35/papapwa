@@ -73,5 +73,31 @@
       "form_factor": "narrow",
       "label": "Mensaje grande y frases rápidas"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Subtítulos en vivo",
+      "short_name": "Subtítulos",
+      "url": "/?modo=subtitulos",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Papá responde",
+      "short_name": "Responder",
+      "url": "/?modo=responder",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

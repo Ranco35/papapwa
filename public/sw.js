@@ -1,5 +1,5 @@
 // Deja la app disponible sin internet (el reconocimiento de voz sí necesita conexión).
-const CACHE = 'papapwa-v1'
+const CACHE = 'papapwa-v2'
 const EXTRAS = ['/manifest.json', '/favicon.ico', '/icons/icon-192x192.png']
 
 const isStatic = (path) => path.startsWith('/_next/static/')
@@ -58,7 +58,9 @@ self.addEventListener('fetch', (event) => {
         }
       })()
     )
-  } else if (isStatic(url.pathname) || EXTRAS.includes(url.pathname)) {
+  } else if (isStatic(url.pathname)) {
     event.respondWith(caches.match(request).then((hit) => hit || fetch(request)))
+  } else if (EXTRAS.includes(url.pathname)) {
+    event.respondWith(fetch(request).catch(async () => (await caches.match(request)) || Response.error()))
   }
 })
