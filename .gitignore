@@ -53,11 +53,6 @@ Thumbs.db
 logs
 *.log
 
-# PWA files
-**/sw.js
-**/workbox-*.js
-**/fallback-*.js
-
 # Temporary folders
 tmp/
 temp/ 
