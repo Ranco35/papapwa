@@ -22,7 +22,7 @@ export interface Transcript {
 }
 
 const FATAL_ERRORS: Record<string, string> = {
-  'not-allowed': 'El micrófono está bloqueado. Permítelo en los ajustes del navegador y vuelve a intentar.',
+  'not-allowed': 'El micrófono está bloqueado. Permítelo en los ajustes del navegador y toca Escuchar o Dictar de nuevo.',
   'service-not-allowed':
     'Este navegador no permite reconocer voz aquí. En iPhone, ábrela en Safari con Siri y Dictado activados.',
   'audio-capture': 'No se encontró un micrófono.',
@@ -64,8 +64,13 @@ export function readResults(results: SpeechRecognitionResultList, cumulative: bo
  *
  * onUpdate: lo oído en el tramo actual (reemplaza al anterior).
  * onCommit: el tramo terminó y sus líneas ya no cambian.
+ * fix: corrección que se aplica a cada línea (nombres propios).
  */
-export function useSpeech(handlers: { onUpdate: (t: Transcript) => void; onCommit: (lines: string[]) => void }) {
+export function useSpeech(handlers: {
+  onUpdate: (t: Transcript) => void
+  onCommit: (lines: string[]) => void
+  fix: (text: string) => string
+}) {
   const [listening, setListening] = useState(false)
   const [error, setError] = useState('')
   const handlersRef = useRef(handlers)
@@ -90,7 +95,9 @@ export function useSpeech(handlers: { onUpdate: (t: Transcript) => void; onCommi
       if (current.current !== recognition) return
       failures.current = 0
       setError('')
-      latest = readResults(event.results, cumulative)
+      const { finals, interim } = readResults(event.results, cumulative)
+      const { fix } = handlersRef.current
+      latest = { finals: finals.map(fix), interim: fix(interim) }
       handlersRef.current.onUpdate(latest)
     }
 

@@ -9,6 +9,11 @@ Una aplicación web progresiva (PWA) diseñada para facilitar la comunicación c
 - **Girar** - Da vuelta el texto para quien está sentado al frente
 - **Contraste** - Negro sobre blanco, blanco sobre negro o amarillo sobre negro
 - **Frases rápidas editables** - Se guardan en el teléfono
+- **Conversaciones guardadas** - Los subtítulos quedan 7 días en el teléfono y se pueden compartir
+- **Papá responde** - Toca o escribe una respuesta y el teléfono la dice en voz alta
+- **Nombres y lugares** - Lista propia que corrige cómo se escriben al dictar
+- **Entrada directa** - Ajuste y accesos del ícono (`/?modo=subtitulos`, `/?modo=responder`)
+- **Mensajes recientes** - Para repetir uno sin escribirlo de nuevo
 - **Llamar su atención** - Vibra (Android) y hace destellar la pantalla
 - **Instalable y sin internet** - El reconocimiento de voz sí necesita conexión
 

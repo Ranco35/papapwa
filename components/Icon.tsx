@@ -10,6 +10,10 @@ const PATHS = {
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
   play: 'M7 4l13 8-13 8z',
   pause: 'M8 5v14M16 5v14',
+  voice: 'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12',
+  history: 'M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4.5l3 2',
+  share: 'M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8',
+  settings: 'M4 7h9M19 7h1M4 17h1M11 17h9M13 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
 }
 
 export default function Icon({ name }: { name: keyof typeof PATHS }) {

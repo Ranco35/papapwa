@@ -172,10 +172,23 @@
   color: var(--read-bg);
 }
 
+/* Tres botones en un teléfono angosto: se leen mejor sin ícono. */
+@media (max-width: 480px) {
+  .actions button:nth-last-child(n + 3),
+  .actions button:nth-last-child(n + 3) ~ button {
+    padding: 0 12px;
+  }
+
+  .actions button:nth-last-child(n + 3) svg,
+  .actions button:nth-last-child(n + 3) ~ button svg {
+    display: none;
+  }
+}
+
 /* Teléfono acostado: una sola fila de botones para dejarle el alto al texto. */
 @media (min-width: 640px) and (max-height: 520px) {
   .bar {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
   }
 }
